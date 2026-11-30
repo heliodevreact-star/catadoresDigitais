@@ -30,7 +30,7 @@ const turmasNovas: Turma[] = [
     titulo: 'Turma 3',
     periodo: 'Manhã',
     periodoIcon: '🌅',
-    horario: '9h às 12h30',
+    horario: '9h às 12h',
     accent: '#114BF2',
     link: 'https://forms.gle/ZqQBAdB5T6FP4WNMA',
   },
@@ -39,9 +39,44 @@ const turmasNovas: Turma[] = [
     titulo: 'Turma 4',
     periodo: 'Tarde',
     periodoIcon: '☀️',
-    horario: '15h10 às 18h40',
+    horario: '15h às 18h',
     accent: '#0B35B8',
     link: 'https://forms.gle/BdRLvBLF4bXJWjf79',
+  },
+];
+
+// "O que é letramento digital?" — conteúdo tirado da apresentação dos alunos
+// (oficina_letramento_slides_aluno.pptx, no Drive da oficina).
+const blocosOficina = [
+  {
+    icon: '📧',
+    titulo: 'E-mail e Google Drive',
+    desc: 'Criar seu Gmail, mandar o primeiro e-mail e organizar seus arquivos numa pasta.',
+    color: '#114BF2',
+  },
+  {
+    icon: '📄',
+    titulo: 'Currículo e documentos',
+    desc: 'Montar seu currículo em PDF no Google Docs, além de recibo, carta ou procuração.',
+    color: '#4D1BBB',
+  },
+  {
+    icon: '📊',
+    titulo: 'Planilhas',
+    desc: 'Fazer contas no Google Sheets e montar uma planilha de controle de coleta.',
+    color: '#83B80D',
+  },
+  {
+    icon: '🤖',
+    titulo: 'Inteligência artificial',
+    desc: 'Aprender a pedir bem para a IA e usá-la para melhorar o currículo, com cuidado.',
+    color: '#E8590C',
+  },
+  {
+    icon: '🛡️',
+    titulo: 'gov.br e golpes',
+    desc: 'Entrar na conta gov.br e reconhecer os sinais de golpe no celular.',
+    color: '#0B8A6B',
   },
 ];
 
@@ -304,6 +339,45 @@ export function ComingSoon() {
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-2xl mx-auto mb-14">
           {turmasNovas.map((t, i) => renderTurma(t, i, 0.28, 'dia 1 de dezembro'))}
+        </div>
+
+        {/* O que é letramento digital */}
+        <div className="max-w-4xl mx-auto mb-14">
+          <h3 className="font-syne font-bold text-xl md:text-2xl text-[var(--c-text)] text-center mb-3">
+            💡 O que é letramento digital?
+          </h3>
+          <p className="font-dm text-base md:text-lg text-[var(--c-muted)] text-center max-w-2xl mx-auto mb-8 leading-relaxed">
+            É saber usar o computador e o celular a seu favor no dia a dia: mandar
+            um e-mail, fazer um currículo, organizar as contas, resolver coisas no
+            gov.br e não cair em golpe. Na oficina, em 3 horas e com professor na
+            sala, você pratica tudo isso no computador:
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            {blocosOficina.map((b, i) => (
+              <motion.div
+                key={b.titulo}
+                initial={{ opacity: 0, y: 14 }}
+                animate={inView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.25, delay: 0.3 + i * 0.04, ease: [0.16, 1, 0.3, 1] }}
+                className="glass-card rounded-2xl p-5 text-center"
+                style={{ borderColor: `${b.color}30` }}
+              >
+                <div
+                  className="w-11 h-11 rounded-xl flex items-center justify-center mx-auto mb-3 text-xl"
+                  style={{ background: `${b.color}15` }}
+                >
+                  {b.icon}
+                </div>
+                <h4 className="font-syne font-bold text-base text-[var(--c-text)] mb-1.5 leading-snug">
+                  {b.titulo}
+                </h4>
+                <p className="font-dm text-sm text-[var(--c-muted)] leading-relaxed">{b.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+          <p className="font-dm text-sm text-[var(--c-subtle)] text-center mt-6">
+            🤝 Não precisa saber nada antes: a oficina começa do zero e um ajuda o outro.
+          </p>
         </div>
 
         {MOSTRAR_CURSOS && (
