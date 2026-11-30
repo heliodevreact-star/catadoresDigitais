@@ -54,7 +54,7 @@ const recursos: Recurso[] = [
     titulo: 'Formulário de avaliação',
     desc: 'Conte pra gente como foi a oficina. Sua opinião ajuda a melhorar as próximas turmas.',
     cta: 'Avaliar a oficina',
-    href: 'https://forms.gle/t8nphAYVFza56kgZ9',
+    href: 'https://forms.gle/GF5omv2XUfzfcAtk6',
     color: '#4D1BBB',
     textColor: 'var(--c-accent-violet)',
   },
