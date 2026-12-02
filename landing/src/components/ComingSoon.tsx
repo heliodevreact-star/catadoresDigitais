@@ -23,7 +23,8 @@ type Turma = {
   fechada?: boolean;
 };
 
-// Turmas 3 e 4: turmas novas, sem restrição de vagas divulgada.
+// Turmas 3 e 4 (1 de dezembro) já aconteceram. Mantidas aqui como modelo pra
+// próxima rodada: troque datas/links e ligue INSCRICOES_ABERTAS de novo.
 const turmasNovas: Turma[] = [
   {
     id: 'turma-3',
@@ -44,6 +45,10 @@ const turmasNovas: Turma[] = [
     link: 'https://forms.gle/BdRLvBLF4bXJWjf79',
   },
 ];
+
+// false = sem turmas abertas: mostra o aviso "novas oficinas em breve" no
+// lugar dos cards de inscrição.
+const INSCRICOES_ABERTAS = false;
 
 // "O que é letramento digital?" — conteúdo tirado da apresentação dos alunos
 // (oficina_letramento_slides_aluno.pptx, no Drive da oficina).
@@ -288,7 +293,9 @@ export function ComingSoon() {
             <motion.div animate={{ rotate: 360 }} transition={{ duration: 3, repeat: Infinity, ease: 'linear' }}>
               <HiSparkles className="w-4 h-4" />
             </motion.div>
-            <span className="font-syne font-bold text-sm tracking-wide uppercase">turmas confirmadas</span>
+            <span className="font-syne font-bold text-sm tracking-wide uppercase">
+              {INSCRICOES_ABERTAS ? 'turmas confirmadas' : 'em breve'}
+            </span>
           </div>
         </motion.div>
 
@@ -299,8 +306,17 @@ export function ComingSoon() {
           transition={{ duration: 0.35, delay: 0.04, ease: [0.16, 1, 0.3, 1] }}
           className="font-syne font-extrabold text-4xl md:text-5xl lg:text-6xl text-[var(--c-text)] text-center mb-6 leading-tight"
         >
-          Oficinas de letramento digital{' '}
-          <span className="text-[var(--c-accent-blue)]">já têm data!</span>
+          {INSCRICOES_ABERTAS ? (
+            <>
+              Oficinas de letramento digital{' '}
+              <span className="text-[var(--c-accent-blue)]">já têm data!</span>
+            </>
+          ) : (
+            <>
+              Novas oficinas{' '}
+              <span className="text-[var(--c-accent-blue)]">em breve!</span>
+            </>
+          )}
         </motion.h2>
 
         <motion.p
@@ -309,8 +325,28 @@ export function ComingSoon() {
           transition={{ duration: 0.3, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
           className="font-dm text-lg md:text-xl text-[var(--c-muted)] text-center max-w-2xl mx-auto mb-10 leading-relaxed"
         >
-          A próxima data é 1 de dezembro, com duas turmas: Turma 3 de manhã e
-          Turma 4 à tarde. Escolha a sua e inscreva-se abaixo!
+          {INSCRICOES_ABERTAS ? (
+            <>
+              A próxima data é 1 de dezembro, com duas turmas: Turma 3 de manhã e
+              Turma 4 à tarde. Escolha a sua e inscreva-se abaixo!
+            </>
+          ) : (
+            <>
+              As oficinas de letramento digital de novembro e dezembro já
+              aconteceram — obrigado a todo mundo que participou! Novas turmas
+              serão abertas em breve. Fique de olho aqui no site e no nosso
+              Instagram{' '}
+              <a
+                href="https://www.instagram.com/catadoresdigitais"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-[var(--c-accent-blue)] hover:underline"
+              >
+                @catadoresdigitais
+              </a>
+              .
+            </>
+          )}
         </motion.p>
 
         <motion.div
@@ -331,6 +367,8 @@ export function ComingSoon() {
         </motion.div>
 
         {/* Turmas 3 e 4 */}
+        {INSCRICOES_ABERTAS && (
+        <>
         <h3 className="font-syne font-bold text-xl md:text-2xl text-[var(--c-text)] text-center mb-1">
           📅 1 de dezembro
         </h3>
@@ -340,6 +378,8 @@ export function ComingSoon() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-2xl mx-auto mb-14">
           {turmasNovas.map((t, i) => renderTurma(t, i, 0.28, 'dia 1 de dezembro'))}
         </div>
+        </>
+        )}
 
         {/* O que é letramento digital */}
         <div className="max-w-4xl mx-auto mb-14">
