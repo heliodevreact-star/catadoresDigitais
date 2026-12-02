@@ -23,32 +23,32 @@ type Turma = {
   fechada?: boolean;
 };
 
-// Turmas 3 e 4 (1 de dezembro) já aconteceram. Mantidas aqui como modelo pra
-// próxima rodada: troque datas/links e ligue INSCRICOES_ABERTAS de novo.
+// Oficinas de quarta, 9 de dezembro. Título = data + período. Na próxima rodada, troque datas/links
+// aqui; sem turmas abertas, desligue INSCRICOES_ABERTAS.
 const turmasNovas: Turma[] = [
   {
-    id: 'turma-3',
-    titulo: 'Turma 3',
+    id: 'turma-5',
+    titulo: 'Quarta, 9/12 · Manhã',
     periodo: 'Manhã',
     periodoIcon: '🌅',
     horario: '9h às 12h',
     accent: '#114BF2',
-    link: 'https://forms.gle/ZqQBAdB5T6FP4WNMA',
+    link: 'https://forms.gle/vG3YgZbXw6fiLu1P7',
   },
   {
-    id: 'turma-4',
-    titulo: 'Turma 4',
+    id: 'turma-6',
+    titulo: 'Quarta, 9/12 · Tarde',
     periodo: 'Tarde',
     periodoIcon: '☀️',
     horario: '15h às 18h',
     accent: '#0B35B8',
-    link: 'https://forms.gle/BdRLvBLF4bXJWjf79',
+    link: 'https://forms.gle/C8LBDtNeG4QeqaQC7',
   },
 ];
 
 // false = sem turmas abertas: mostra o aviso "novas oficinas em breve" no
 // lugar dos cards de inscrição.
-const INSCRICOES_ABERTAS = false;
+const INSCRICOES_ABERTAS = true;
 
 // "O que é letramento digital?" — conteúdo tirado da apresentação dos alunos
 // (oficina_letramento_slides_aluno.pptx, no Drive da oficina).
@@ -180,7 +180,7 @@ export function ComingSoon() {
               href: t.link,
               target: '_blank',
               rel: 'noopener noreferrer',
-              'aria-label': `Inscreva-se: ${t.titulo}, ${dataContexto}, período da ${t.periodo.toLowerCase()}`,
+              'aria-label': `Inscreva-se na oficina de ${dataContexto}, período da ${t.periodo.toLowerCase()}, ${t.horario}`,
             }
           : {})}
         initial={{ opacity: 0, y: 14, scale: 0.96 }}
@@ -202,7 +202,7 @@ export function ComingSoon() {
           {t.titulo}
         </h4>
         <div className="font-dm text-sm text-[var(--c-muted)] mb-4 flex items-center justify-center gap-1.5">
-          <span>{t.periodoIcon}</span> {t.periodo} · {t.horario}
+          <span>{t.periodoIcon}</span> {t.horario}
         </div>
 
         {t.vagas !== undefined && (
@@ -327,8 +327,8 @@ export function ComingSoon() {
         >
           {INSCRICOES_ABERTAS ? (
             <>
-              A próxima data é 1 de dezembro, com duas turmas: Turma 3 de manhã e
-              Turma 4 à tarde. Escolha a sua e inscreva-se abaixo!
+              A próxima data é quarta-feira, 9 de dezembro, com uma turma de manhã
+              e outra à tarde. Escolha o seu período e inscreva-se abaixo!
             </>
           ) : (
             <>
@@ -366,17 +366,17 @@ export function ComingSoon() {
           </a>
         </motion.div>
 
-        {/* Turmas 3 e 4 */}
+        {/* Oficinas de 9 de dezembro */}
         {INSCRICOES_ABERTAS && (
         <>
         <h3 className="font-syne font-bold text-xl md:text-2xl text-[var(--c-text)] text-center mb-1">
-          📅 1 de dezembro
+          9 de dezembro <span className="text-[var(--c-subtle)] font-normal text-base">(quarta-feira)</span>
         </h3>
         <p className="font-dm text-sm text-[var(--c-subtle)] text-center mb-5">
-          Turma 3 (manhã) e Turma 4 (tarde)
+          Escolha o período: manhã ou tarde
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-2xl mx-auto mb-14">
-          {turmasNovas.map((t, i) => renderTurma(t, i, 0.28, 'dia 1 de dezembro'))}
+          {turmasNovas.map((t, i) => renderTurma(t, i, 0.28, 'dia 9 de dezembro'))}
         </div>
         </>
         )}
