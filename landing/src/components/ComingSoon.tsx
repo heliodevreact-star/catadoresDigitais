@@ -23,12 +23,12 @@ type Turma = {
   fechada?: boolean;
 };
 
-// Oficinas de quarta, 9 de dezembro. Título = data + período. Na próxima rodada, troque datas/links
+// Oficinas de segunda, 14 de dezembro (adiadas de 9/12; inscritos mantêm a vaga). Título = data + período. Na próxima rodada, troque datas/links
 // aqui; sem turmas abertas, desligue INSCRICOES_ABERTAS.
 const turmasNovas: Turma[] = [
   {
     id: 'turma-5',
-    titulo: 'Quarta, 9/12 · Manhã',
+    titulo: 'Segunda, 14/12 · Manhã',
     periodo: 'Manhã',
     periodoIcon: '🌅',
     horario: '9h às 12h',
@@ -37,7 +37,7 @@ const turmasNovas: Turma[] = [
   },
   {
     id: 'turma-6',
-    titulo: 'Quarta, 9/12 · Tarde',
+    titulo: 'Segunda, 14/12 · Tarde',
     periodo: 'Tarde',
     periodoIcon: '☀️',
     horario: '15h às 18h',
@@ -327,7 +327,7 @@ export function ComingSoon() {
         >
           {INSCRICOES_ABERTAS ? (
             <>
-              A próxima data é quarta-feira, 9 de dezembro, com uma turma de manhã
+              A próxima data é segunda-feira, 14 de dezembro, com uma turma de manhã
               e outra à tarde. Escolha o seu período e inscreva-se abaixo!
             </>
           ) : (
@@ -366,17 +366,34 @@ export function ComingSoon() {
           </a>
         </motion.div>
 
-        {/* Oficinas de 9 de dezembro */}
+        {/* Oficinas de 14 de dezembro */}
         {INSCRICOES_ABERTAS && (
         <>
         <h3 className="font-syne font-bold text-xl md:text-2xl text-[var(--c-text)] text-center mb-1">
-          9 de dezembro <span className="text-[var(--c-subtle)] font-normal text-base">(quarta-feira)</span>
+          14 de dezembro <span className="text-[var(--c-subtle)] font-normal text-base">(segunda-feira)</span>
         </h3>
         <p className="font-dm text-sm text-[var(--c-subtle)] text-center mb-5">
           Escolha o período: manhã ou tarde
         </p>
+
+        {/* Aviso de adiamento — remover depois do dia 14 */}
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.25, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
+          className="max-w-2xl mx-auto mb-6 rounded-2xl p-5 text-center"
+          style={{ background: 'rgba(255,107,53,0.1)', border: '1px solid rgba(255,107,53,0.3)' }}
+        >
+          <p className="font-syne font-bold text-base text-[var(--c-text)] mb-1">
+            📢 As oficinas de quarta (9/12) foram adiadas para segunda (14/12)
+          </p>
+          <p className="font-dm text-sm text-[var(--c-muted)] leading-relaxed">
+            Já se inscreveu? <strong className="text-[var(--c-text)]">Sua vaga está garantida</strong>{' '}
+            — não precisa se inscrever de novo. Os horários continuam os mesmos.
+          </p>
+        </motion.div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-2xl mx-auto mb-14">
-          {turmasNovas.map((t, i) => renderTurma(t, i, 0.28, 'dia 9 de dezembro'))}
+          {turmasNovas.map((t, i) => renderTurma(t, i, 0.28, 'dia 14 de dezembro'))}
         </div>
         </>
         )}
