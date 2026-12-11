@@ -9,6 +9,7 @@ import {
   HiOutlineXCircle,
 } from 'react-icons/hi2';
 import { HiSparkles } from 'react-icons/hi';
+import { FaInstagram } from 'react-icons/fa';
 import { useTheme } from '../context/ThemeContext';
 
 type Turma = {
@@ -48,7 +49,7 @@ const turmasNovas: Turma[] = [
 
 // false = sem turmas abertas: mostra o aviso "novas oficinas em breve" no
 // lugar dos cards de inscrição.
-const INSCRICOES_ABERTAS = true;
+const INSCRICOES_ABERTAS = false;
 
 // "O que é letramento digital?" — conteúdo tirado da apresentação dos alunos
 // (oficina_letramento_slides_aluno.pptx, no Drive da oficina).
@@ -332,22 +333,36 @@ export function ComingSoon() {
             </>
           ) : (
             <>
-              As oficinas de letramento digital de novembro e dezembro já
-              aconteceram — obrigado a todo mundo que participou! Novas turmas
-              serão abertas em breve. Fique de olho aqui no site e no nosso
-              Instagram{' '}
-              <a
-                href="https://www.instagram.com/catadoresdigitais"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-semibold text-[var(--c-accent-blue)] hover:underline"
-              >
-                @catadoresdigitais
-              </a>
-              .
+              As oficinas de 14 de dezembro foram suspensas porque não atingimos
+              o número mínimo de inscrições para formar as turmas. Pedimos
+              desculpas a quem já tinha se inscrito. Em breve abriremos novas
+              inscrições — e teremos outras oficinas também!
             </>
           )}
         </motion.p>
+
+        {!INSCRICOES_ABERTAS && (
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.3, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+            className="max-w-md mx-auto mb-8 text-center"
+          >
+            <p className="font-dm text-base text-[var(--c-text)] mb-4">
+              📲 Siga a gente no Instagram e seja a primeira pessoa a saber quando as
+              inscrições abrirem:
+            </p>
+            <a
+              href="https://www.instagram.com/catadoresdigitais"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2.5 font-syne font-bold text-base text-white px-6 py-3.5 rounded-xl hover:opacity-90 transition-opacity"
+              style={{ background: 'linear-gradient(135deg, #F58529 0%, #DD2A7B 50%, #8134AF 100%)' }}
+            >
+              <FaInstagram className="w-5 h-5" /> Seguir @catadoresdigitais
+            </a>
+          </motion.div>
+        )}
 
         <motion.div
           initial={{ opacity: 0, y: 12 }}
